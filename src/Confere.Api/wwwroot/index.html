@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confere · validações brasileiras</title>
+  <meta name="description" content="Confere: valide CPF, CNPJ alfanumérico, CEP, telefone, e-mail, chave PIX, boleto, cartão, placa, RENAVAM e PIS.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><img src="favicon.svg" alt="" width="36" height="36"><span>Confere</span></div>
+    <p>Validações brasileiras com mensagens claras: CPF, CNPJ <b>alfanumérico</b>, CEP, telefone, e-mail, chave PIX, boleto, cartão, placa, RENAVAM e PIS.</p>
+    <nav class="links"><a href="/swagger" target="_blank" rel="noopener">API ↗</a><a href="https://github.com/barbozadevti/confere" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  </header>
+
+  <main>
+    <div class="abas" role="tablist" aria-label="Ferramentas">
+      <button role="tab" data-aba="validar" aria-selected="true">✅ Validar</button>
+      <button role="tab" data-aba="identificar" aria-selected="false">🔎 O que é isso?</button>
+      <button role="tab" data-aba="lote" aria-selected="false">📋 Em lote</button>
+      <button role="tab" data-aba="gerar" aria-selected="false">🎲 Gerador</button>
+      <button role="tab" data-aba="devs" aria-selected="false">💻 Para devs</button>
+    </div>
+
+    <!-- Validar -->
+    <section class="painel" data-painel="validar">
+      <div class="tipos" id="tipos" role="radiogroup" aria-label="Tipo"></div>
+      <p class="descricao" id="descricao"></p>
+      <div class="entrada">
+        <input id="valor" autocomplete="off" spellcheck="false" aria-label="Valor para validar" placeholder="Digite ou cole aqui">
+        <button class="botao" id="exemplo" type="button">Usar exemplo</button>
+      </div>
+      <div id="resultado" class="resultado" aria-live="polite"></div>
+    </section>
+
+    <!-- Identificar -->
+    <section class="painel" data-painel="identificar" hidden>
+      <p class="descricao">Cole qualquer valor e o Confere descobre o que ele é. Um mesmo número pode ser mais de uma coisa (todo PIS válido também é um RENAVAM válido).</p>
+      <div class="entrada">
+        <input id="identificarValor" autocomplete="off" spellcheck="false" aria-label="Valor para identificar" placeholder="Ex.: 12.ABC.345/01DE-35 ou uma linha de boleto">
+      </div>
+      <div id="identificado" aria-live="polite"></div>
+    </section>
+
+    <!-- Lote -->
+    <section class="painel" data-painel="lote" hidden>
+      <p class="descricao">Cole uma coluna da planilha (um valor por linha) e veja o que é válido, inválido ou repetido. Até 1.000 linhas.</p>
+      <div class="linha-controles">
+        <select id="loteTipo" aria-label="Tipo"></select>
+        <button class="botao primario" id="conferirLote" type="button">Conferir</button>
+        <button class="botao" id="exportarLote" type="button" hidden>⬇ CSV</button>
+      </div>
+      <textarea id="loteValores" rows="8" spellcheck="false" aria-label="Valores, um por linha"></textarea>
+      <div id="loteResumo" class="resumo"></div>
+      <div id="loteTabela"></div>
+    </section>
+
+    <!-- Gerador -->
+    <section class="painel" data-painel="gerar" hidden>
+      <p class="descricao">Gere dados <b>fictícios</b> que passam na validação, para preencher testes e ambientes de homologação. Nunca use em cadastros reais.</p>
+      <div class="linha-controles">
+        <select id="gerarTipo" aria-label="Tipo"></select>
+        <input id="gerarQuantidade" type="number" min="1" max="50" value="5" aria-label="Quantidade">
+        <button class="botao primario" id="gerar" type="button">Gerar</button>
+      </div>
+      <ul id="gerados" class="gerados"></ul>
+    </section>
+
+    <!-- Devs -->
+    <section class="painel" data-painel="devs" hidden>
+      <div class="cartoes">
+        <article class="cartao">
+          <h2>Na sua aplicação .NET</h2>
+          <pre><code>var r = Cpf.Validar("529.982.247-25");
+r.Valido      // true
+r.Formatado   // "529.982.247-25"
+r.Detalhes["Região fiscal"]   // "ES e RJ"
+
+Cnpj.EhValido("12.ABC.345/01DE-35");  // true (2026)
+Boleto.Validar(linha).Detalhes["Vencimento"];</code></pre>
+        </article>
+        <article class="cartao">
+          <h2>Nos seus modelos</h2>
+          <pre><code>public class Cliente
+{
+    [Required, Cpf]      public string? Cpf { get; set; }
+    [Cep]                public string? Cep { get; set; }
+    [Telefone]           public string? Celular { get; set; }
+    [ChavePix]           public string? Pix { get; set; }
+}</code></pre>
+        </article>
+        <article class="cartao">
+          <h2>Pela API</h2>
+          <pre><code>GET  /api/validar/cnpj?valor=12ABC34501DE35
+GET  /api/identificar?valor=...
+POST /api/validar/cpf/lote   { "valores": [...] }
+GET  /api/gerar/boleto?quantidade=3</code></pre>
+          <p><a href="/swagger" target="_blank" rel="noopener">Documentação completa no Swagger ↗</a></p>
+        </article>
+        <article class="cartao">
+          <h2>Como é testado</h2>
+          <ul class="qualidade">
+            <li><b>391</b> testes, incluindo testes de propriedade (FsCheck) com centenas de entradas aleatórias.</li>
+            <li><b>100%</b> de cobertura de linhas, exigida no build (mínimo de 95%).</li>
+            <li>Nota de mutação <b id="notaMutacao">100%</b> no Stryker.NET: o código é alterado de propósito, e os testes precisam perceber.</li>
+            <li>Exemplos conferidos por uma implementação independente em Python.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">Feito em .NET 9 · dados gerados aqui são fictícios · nada do que você digita é guardado</footer>
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+StrykerOutput/
+TestResults/
+*.db
+*.db-shm
+*.db-wal
+.claude/
+__pycache__/

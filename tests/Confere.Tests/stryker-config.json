@@ -1,0 +1,8 @@
+{
+  "stryker-config": {
+    "project": "Confere.csproj",
+    "reporters": [ "html", "json", "progress", "cleartext" ],
+    "thresholds": { "high": 90, "low": 80, "break": 80 },
+    "ignore-methods": [ "*Exception*.ctor" ]
+  }
+}

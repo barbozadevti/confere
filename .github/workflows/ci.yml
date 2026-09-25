@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    name: Testes e cobertura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Referência independente (Python)
+        run: python3 tests/referencia/referencia.py | tee referencia.txt && ! grep -q FALHA referencia.txt
+      - name: Testes (falha se a cobertura cair abaixo de 95%)
+        run: dotnet test --configuration Release --logger "console;verbosity=normal"
+      - name: Pacote NuGet
+        run: dotnet pack src/Confere --configuration Release --output pacote
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pacote-nuget
+          path: pacote/*.nupkg
+
+  mutacao:
+    name: Testes de mutação (Stryker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Stryker (falha abaixo de 80%)
+        run: |
+          dotnet tool install -g dotnet-stryker --version 4.16.0
+          cd tests/Confere.Tests
+          dotnet stryker
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-mutacao
+          path: tests/Confere.Tests/StrykerOutput/**/reports/*.html

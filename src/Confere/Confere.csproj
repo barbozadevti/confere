@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+
+    <!-- Pacote NuGet -->
+    <PackageId>Confere</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>barbozadevti</Authors>
+    <Description>Validações brasileiras em .NET: CPF, CNPJ (inclusive alfanumérico de 2026), CEP, telefone, e-mail, chave PIX, boleto, cartão, placa, RENAVAM e PIS, com formatação, mensagens em português e atributos para DataAnnotations.</Description>
+    <PackageTags>validacao;cpf;cnpj;cep;pix;boleto;brasil;dataannotations</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/barbozadevti/confere</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/barbozadevti/confere</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="Confere.Tests" />
+  </ItemGroup>
+
+</Project>
