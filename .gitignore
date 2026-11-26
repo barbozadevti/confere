@@ -8,5 +8,4 @@ TestResults/
 *.db
 *.db-shm
 *.db-wal
-.claude/
 __pycache__/
