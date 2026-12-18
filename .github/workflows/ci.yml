@@ -27,7 +27,8 @@ jobs:
 
   mutacao:
     name: Testes de mutação (Stryker)
-    runs-on: ubuntu-latest
+    # Fixado: no Ubuntu 26.04 o Stryker 4.16 não descobre os testes.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
