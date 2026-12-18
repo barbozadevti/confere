@@ -27,13 +27,14 @@ jobs:
 
   mutacao:
     name: Testes de mutação (Stryker)
-    # Fixado: no Ubuntu 26.04 o Stryker 4.16 não descobre os testes.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 9.0.x
+      - name: Usa o SDK do .NET 9 (o Stryker 4.16 não descobre os testes com o SDK 10 da máquina)
+        run: echo '{"sdk":{"version":"9.0.300","rollForward":"latestFeature"}}' > global.json
       - name: Stryker (falha abaixo de 80%)
         run: |
           dotnet tool install -g dotnet-stryker --version 4.16.0
